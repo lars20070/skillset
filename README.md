@@ -1,15 +1,19 @@
-# skills
+# skill set
 
-Drop-in skills for coding agents: instructions and reference material an agent loads only when the task calls for them.
-
-A *skill* is a directory of plain Markdown holding one job's worth of expertise written down once so an agent follows a checked procedure instead of improvising. Each one is self-contained; take the ones you want and ignore the rest.
+Each skill gives a coding agent instructions for a specific task. The instructions
+in `SKILL.md` may link to other files, so copy the whole skill directory.
 
 ## Using a skill
 
-Copy the whole directory — the instructions link to their siblings by relative path and break without them.
+For example, to install `debug-third-party` in Claude Code, run
 
 ```bash
-cp -r skills/myskill ~/.claude/skills/myskill
+mkdir -p ~/.claude/skills
+cp -r skills/debug-third-party ~/.claude/skills/
 ```
 
-Agents with built-in skill support pick it up from there and choose it by matching the task against the `description` in its frontmatter, so you never name it. `~/.claude/skills/` is where Claude Code looks; substitute your agent's own directory. Any other agent takes the skill as context — point it at `skills/myskill/SKILL.md`, or paste the file in, when you start the task.
+For other agents, use their skills directory. Agents with skill support can
+choose a skill by matching its description to your task.
+
+If your agent doesn't support skills, point it to the skill's `SKILL.md` file
+or paste the contents into your prompt.
